@@ -90,9 +90,9 @@ nav button:focus-visible{outline:3px solid var(--brass1);outline-offset:1px}
   <div class="card stitch"><div class="cd"><div class="n brass" id="cdn">–<small id="cdl">hari lagi</small></div><div><h3>Berkumpul klia2</h3><div style="font:800 30px/1 'Playfair Display',serif;color:var(--red)">06:30 pagi</div><div class="sm">Rabu 23 Dis · Aras 3, depan Din Tai Fung</div><div class="sm mut">Subuh 06:01. Sampai awal, solat dulu. Bawa passport.</div></div></div></div>
   <div class="card stitch"><h3>Pagi Rabu, 23 Dis</h3><div class="mt">
     <div><b class="brass">03:00</b><span>Bangun pagi</span></div>
-    <div><b class="brass">04:00</b><span>Bertolak dari Renjana</span></div>
-    <div><b class="brass">05:00</b><span>Sampai klia2</span></div>
-    <div><b class="brass">06:01</b><span>Solat Subuh</span></div>
+    <div><b class="brass">05:00</b><span>Bertolak dari homestay Banting</span></div>
+    <div><b class="brass">±05:30</b><span>Sampai klia2</span></div>
+    <div><b class="brass">06:01</b><span>Solat Subuh di klia2</span></div>
     <div><b class="brass">06:30</b><span>Jumpa Syifa, Din Tai Fung</span></div>
     <div><b class="brass">09:55</b><span>AK571 berlepas</span></div>
   </div></div>
@@ -166,6 +166,7 @@ nav button:focus-visible{outline:3px solid var(--brass1);outline-offset:1px}
     <div><b>Pejabat</b><span>+603-8600 9808</span></div>
     <div><b>Emel</b><span>cs@arbatravel.com</span></div>
   </div>
+  <div class="card stitch"><span class="tag" style="background:#7c3aed">22 hingga 23 Dis · 1 malam (sebelum terbang)</span><h3 style="margin-top:6px">Homestay Masjid At-Mutmainnah</h3><div class="sm">Taman Sri Dagang 3, Banting, Selangor</div><div class="sm mut">4 bilik (3 aircond), 4 katil queen, 2 bilik air, dapur, mesin basuh. Lebih kurang 20 minit ke KLIA. Bertolak 05:00 pagi.</div></div>
   <div class="card stitch"><span class="tag" style="background:#0d9488">23 hingga 25 Dis · 2 malam</span><h3 style="margin-top:6px">Saigonbook's Dalat</h3><div class="sm">16 Duong Trang Trinh, Phuong 9, Da Lat</div><div class="sm mut">Tel +84 263 3510 838</div></div>
   <div class="card stitch"><span class="tag" style="background:#ea580c">25 hingga 27 Dis · 2 malam</span><h3 style="margin-top:6px">Nicecy Hotel, Ho Chi Minh</h3><div class="sm">27-29 Truong Dinh, Phuong Ben Thanh, Quan 1</div><div class="sm mut">Tel +84 28 2233 8883</div></div>
 </section>
@@ -265,7 +266,7 @@ const F=[["AirAsia","AK571","Rab, 23 Dis","KUL","klia2","09:55","DLI","Dalat","1
 $("fl").innerHTML=F.map(f=>`<div class="card stitch"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" style="background:${f[11]}">${f[0]} ${f[1]}</span><b class="sm">${f[2]}</b></div><div class="bp"><div><b>${f[3]}</b><span>${f[4]} · ${f[5]}</span></div><i>✈</i><div><b>${f[6]}</b><span>${f[7]} · ${f[8]}</span></div></div><div class="perf"><span>${f[9]}</span><b>${f[10]}</b></div></div>`).join("");
 
 const C=["#2563eb","#0d9488","#ea580c","#7c3aed","#16a34a"];
-const D=[["Rab, 23 Dis","Kuala Lumpur ke Dalat","Saigonbook's Dalat",[["03:00","Bangun pagi","","fam"],["04:00","Bertolak dari Renjana","","fam"],["05:00","Sampai klia2","Solat Subuh (06:01) di surau Aras 3.","fam"],["06:30","Berkumpul klia2 Aras 3, Din Tai Fung","Bersama Syifa. Taklimat dan check-in bagasi.","fam"],["09:55","AK571 ke Dalat","Tiba 11:10. Yassin tunggu di pintu keluar.","air"],["","Amee Wholesale (tudung dan telekung)"],["","Dalat Railway Station"],["","Dalat Night Market"],["","Daftar masuk hotel","Makan tengah hari dan malam termasuk."]]],
+const D=[["Rab, 23 Dis","Kuala Lumpur ke Dalat","Saigonbook's Dalat",[["03:00","Bangun pagi","","fam"],["05:00","Bertolak dari homestay Banting","Daftar keluar. Lebih kurang 20 hingga 25 minit ke klia2.","fam"],["05:30","Sampai klia2 (anggaran)","Solat Subuh (06:01) di surau Aras 3.","fam"],["06:30","Berkumpul klia2 Aras 3, Din Tai Fung","Bersama Syifa. Taklimat dan check-in bagasi.","fam"],["09:55","AK571 ke Dalat","Tiba 11:10. Yassin tunggu di pintu keluar.","air"],["","Amee Wholesale (tudung dan telekung)"],["","Dalat Railway Station"],["","Dalat Night Market"],["","Daftar masuk hotel","Makan tengah hari dan malam termasuk."]]],
 ["Kha, 24 Dis","Dalat sehari suntuk","Saigonbook's Dalat",[["","Mongo Land + Rainbow Slide"],["","Mei Linh Coffee Garden"],["","Flower Park"],["","Datanla Waterfall + Alpine Coaster"],["17:15","Alya tiba di Dalat","VJ362 dari Ho Chi Minh. ARBA jemput.","fam"]]],
 ["Jum, 25 Dis","Dalat ke Mui Ne ke Ho Chi Minh","Nicecy Hotel, HCM",[["","Daftar keluar, ke Mui Ne (5 jam)"],["","White Sand Dunes + Red Sand Dunes","Jeep Ride PERCUMA untuk kita (Free Gift 6 orang).","fam"],["","Ke Ho Chi Minh (3 jam), singgah kedai tudung"],["","Daftar masuk, Free & Easy: Malaysia Street dan Ben Thanh"]]],
 ["Sab, 26 Dis","Sungai Mekong","Nicecy Hotel, HCM",[["","Mekong River tour (bot)","Pulau Naga, Unicorn, Kura-kura dan Phoenix."],["","Honey Bee Farm + Coconut Candy Workshop"],["","Free & Easy"]]],
