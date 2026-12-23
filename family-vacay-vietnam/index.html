@@ -118,7 +118,7 @@ nav button:focus-visible{outline:3px solid var(--brass1);outline-offset:1px}
   </div></div>
   <h2>Siapa pergi</h2>
   <div class="peo" id="peo"></div>
-  <div class="card" style="margin-top:12px;border-left:5px solid #a21caf"><b>Alya menyusul 24 Dis.</b> <span class="sm">Terbang sendiri dari KLIA Terminal 1, tiba Dalat 17:15. ARBA jemput.</span></div>
+  <div class="card" style="margin-top:12px;border-left:5px solid #a21caf"><b>Alya menyusul 24 Dis.</b> <span class="sm">Terbang sendiri dari KLIA Terminal 1 (VJ936 11:30), transit 6 jam di Ho Chi Minh, VJ362 tiba Dalat 19:20. Ke hotel sendiri dengan teksi Mai Linh atau Grab.</span></div>
   <h2>Ringkasan</h2>
   <div class="qk">
     <div class="card"><b>5H 4M</b><span>JT HCM Dalat Muine Premium</span></div>
@@ -297,14 +297,14 @@ const P=[["Taufik","Ayah","#6366f1","#4338ca"],["Hazratul","Ibu","#a855f7","#6b2
 $("peo").innerHTML=P.map(p=>`<div style="background:linear-gradient(135deg,${p[2]},${p[3]})">${p[0]}<small>${p[1]}</small></div>`).join("");
 
 const F=[["AirAsia","AK571","Rab, 23 Dis","KUL","klia2","09:55","DLI","Dalat","11:10","5 orang (tanpa Alya)","Berkumpul 06:30 klia2","#b3121f"],
-["VietJet","VJ936","Kha, 24 Dis","KUL","KLIA T1","11:30","SGN","Ho Chi Minh","12:25","Alya","Bukan klia2! Transit 3j 55m","#a21caf"],
-["VietJet","VJ362","Kha, 24 Dis","SGN","Ho Chi Minh","16:20","DLI","Dalat","17:15","Alya","ARBA jemput di DLI","#a21caf"],
+["VietJet","VJ936","Kha, 24 Dis","KUL","KLIA T1","11:30","SGN","Ho Chi Minh","12:25","Alya","Bukan klia2! Transit 6 jam di SGN","#a21caf"],
+["VietJet","VJ362","Kha, 24 Dis","SGN","Ho Chi Minh","18:25","DLI","Dalat","19:20","Alya","Terminal 1 (domestik). Teksi Mai Linh atau Grab ke hotel","#a21caf"],
 ["AirAsia","AK523","Ahd, 27 Dis","SGN","Ho Chi Minh","16:10","KUL","klia2","19:10","6 orang","ARBA hantar dari hotel","#b3121f"]];
 $("fl").innerHTML=F.map(f=>`<div class="card stitch"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" style="background:${f[11]}">${f[0]} ${f[1]}</span><b class="sm">${f[2]}</b></div><div class="bp"><div><b>${f[3]}</b><span>${f[4]} · ${f[5]}</span></div><i>✈</i><div><b>${f[6]}</b><span>${f[7]} · ${f[8]}</span></div></div><div class="perf"><span>${f[9]}</span><b>${f[10]}</b></div></div>`).join("");
 
 const C=["#2563eb","#0d9488","#ea580c","#7c3aed","#16a34a"];
 const D=[["Rab, 23 Dis","Kuala Lumpur ke Dalat","Saigonbook's Dalat",[["03:00","Bangun pagi","","fam"],["05:00","Bertolak dari homestay Banting","Daftar keluar. Lebih kurang 20 hingga 25 minit ke klia2.","fam"],["05:30","Sampai klia2 (anggaran)","Solat Subuh (06:01) di surau Aras 3.","fam"],["06:30","Berkumpul klia2 Aras 3, Din Tai Fung","Bersama Syifa. Taklimat dan check-in bagasi.","fam"],["09:55","AK571 ke Dalat","Tiba 11:10. Yassin tunggu di pintu keluar.","air"],["","Makan tengah hari"],["","Dalat Railway Station","TG beli tiket lawatan sahaja, tak cukup masa untuk naik kereta api."],["","Balik hotel untuk solat","Zohor 11:46 · Asar 15:02","fam"],["","Dalat Night Market","Tak banyak halal. Banyak buah, aiskrim avocado. Bawa sweater."],["","Makan malam, kemudian Free & Easy","Nak keluar? Maklumkan TG dulu. Maghrib 17:28 · Isyak 18:40","fam"]]],
-["Kha, 24 Dis","Dalat sehari suntuk","Saigonbook's Dalat",[["","Mongo Land + Rainbow Slide"],["","Mei Linh Coffee Garden"],["","Flower Park"],["","Datanla Waterfall + Alpine Coaster"],["17:15","Alya tiba di Dalat","VJ362 dari Ho Chi Minh. ARBA jemput.","fam"]]],
+["Kha, 24 Dis","Dalat sehari suntuk","Saigonbook's Dalat",[["","Mongo Land + Rainbow Slide"],["","Mei Linh Coffee Garden"],["","Flower Park"],["","Datanla Waterfall + Alpine Coaster"],["19:20","Alya tiba di Dalat","VJ362 dari Ho Chi Minh. Teksi Mai Linh atau Grab ke hotel, lebih kurang 40 minit.","fam"]]],
 ["Jum, 25 Dis","Dalat ke Mui Ne ke Ho Chi Minh","Nicecy Hotel, HCM",[["","Daftar keluar, ke Mui Ne (5 jam)"],["","White Sand Dunes + Red Sand Dunes","Jeep Ride PERCUMA untuk kita (Free Gift 6 orang).","fam"],["","Ke Ho Chi Minh (3 jam), singgah kedai tudung"],["","Daftar masuk, Free & Easy: Malaysia Street dan Ben Thanh"]]],
 ["Sab, 26 Dis","Sungai Mekong","Nicecy Hotel, HCM",[["","Mekong River tour (bot)","Pulau Naga, Unicorn, Kura-kura dan Phoenix."],["","Honey Bee Farm + Coconut Candy Workshop"],["","Free & Easy"]]],
 ["Ahd, 27 Dis","Ho Chi Minh ke Kuala Lumpur","",[["","Free & Easy, Ben Thanh Market, daftar keluar"],["16:10","AK523 pulang ke klia2","Tiba 19:10 waktu Malaysia.","air"]]]];
