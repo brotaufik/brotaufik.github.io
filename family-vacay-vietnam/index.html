@@ -87,6 +87,26 @@ nav button:focus-visible{outline:3px solid var(--brass1);outline-offset:1px}
 .qk span{font-size:12.5px;color:var(--mut)}
 </style>
 <section class="pg on" id="p-home">
+  <div class="card stitch" style="border-left:6px solid #c8102e"><span class="stamp">TERKINI</span><h3>Hari ini di Dalat · Rab, 23 Dis</h3><div class="sm mut" style="margin-bottom:8px">Makluman Tour Guide, 23 Dis</div>
+    <ol class="tl" style="--c:#2563eb">
+      <li class="fam">Makan tengah hari</li>
+      <li>Dalat Railway Station<span class="n">TG beli tiket lawatan sahaja. Tak cukup masa untuk naik kereta api.</span></li>
+      <li class="fam">Balik hotel untuk solat</li>
+      <li>Dalat Night Market<span class="n">Tak banyak makanan halal. Banyak buah dan aiskrim avocado. Bawa sweater.</span></li>
+      <li class="fam">Selepas makan malam: Free &amp; Easy<span class="n">Nak keluar? Maklumkan Tour Guide dulu.</span></li>
+    </ol>
+    <div class="qk" style="margin-top:12px">
+      <div class="card"><b>23 hingga 26°C</b><span>siang · sejuk dan kering</span></div>
+      <div class="card"><b>13 hingga 17°C</b><span>malam · bawa sweater</span></div>
+    </div>
+    <h3 style="margin-top:12px">Waktu solat Dalat</h3>
+    <div class="mt">
+      <div><b class="brass">11:46</b><span>Zohor</span></div>
+      <div><b class="brass">15:02</b><span>Asar</span></div>
+      <div><b class="brass">17:28</b><span>Maghrib</span></div>
+      <div><b class="brass">18:40</b><span>Isyak</span></div>
+    </div>
+  </div>
   <div class="card stitch"><div class="cd"><div class="n brass" id="cdn">–<small id="cdl">hari lagi</small></div><div><h3>Berkumpul klia2</h3><div style="font:800 30px/1 'Playfair Display',serif;color:var(--red)">06:30 pagi</div><div class="sm">Rabu 23 Dis · Aras 3, depan Din Tai Fung</div><div class="sm mut">Subuh 06:01. Sampai awal, solat dulu. Bawa passport.</div></div></div></div>
   <div class="card stitch"><h3>Pagi Rabu, 23 Dis</h3><div class="mt">
     <div><b class="brass">03:00</b><span>Bangun pagi</span></div>
@@ -266,7 +286,7 @@ const F=[["AirAsia","AK571","Rab, 23 Dis","KUL","klia2","09:55","DLI","Dalat","1
 $("fl").innerHTML=F.map(f=>`<div class="card stitch"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" style="background:${f[11]}">${f[0]} ${f[1]}</span><b class="sm">${f[2]}</b></div><div class="bp"><div><b>${f[3]}</b><span>${f[4]} · ${f[5]}</span></div><i>✈</i><div><b>${f[6]}</b><span>${f[7]} · ${f[8]}</span></div></div><div class="perf"><span>${f[9]}</span><b>${f[10]}</b></div></div>`).join("");
 
 const C=["#2563eb","#0d9488","#ea580c","#7c3aed","#16a34a"];
-const D=[["Rab, 23 Dis","Kuala Lumpur ke Dalat","Saigonbook's Dalat",[["03:00","Bangun pagi","","fam"],["05:00","Bertolak dari homestay Banting","Daftar keluar. Lebih kurang 20 hingga 25 minit ke klia2.","fam"],["05:30","Sampai klia2 (anggaran)","Solat Subuh (06:01) di surau Aras 3.","fam"],["06:30","Berkumpul klia2 Aras 3, Din Tai Fung","Bersama Syifa. Taklimat dan check-in bagasi.","fam"],["09:55","AK571 ke Dalat","Tiba 11:10. Yassin tunggu di pintu keluar.","air"],["","Amee Wholesale (tudung dan telekung)"],["","Dalat Railway Station"],["","Dalat Night Market"],["","Daftar masuk hotel","Makan tengah hari dan malam termasuk."]]],
+const D=[["Rab, 23 Dis","Kuala Lumpur ke Dalat","Saigonbook's Dalat",[["03:00","Bangun pagi","","fam"],["05:00","Bertolak dari homestay Banting","Daftar keluar. Lebih kurang 20 hingga 25 minit ke klia2.","fam"],["05:30","Sampai klia2 (anggaran)","Solat Subuh (06:01) di surau Aras 3.","fam"],["06:30","Berkumpul klia2 Aras 3, Din Tai Fung","Bersama Syifa. Taklimat dan check-in bagasi.","fam"],["09:55","AK571 ke Dalat","Tiba 11:10. Yassin tunggu di pintu keluar.","air"],["","Makan tengah hari"],["","Dalat Railway Station","TG beli tiket lawatan sahaja, tak cukup masa untuk naik kereta api."],["","Balik hotel untuk solat","Zohor 11:46 · Asar 15:02","fam"],["","Dalat Night Market","Tak banyak halal. Banyak buah, aiskrim avocado. Bawa sweater."],["","Makan malam, kemudian Free & Easy","Nak keluar? Maklumkan TG dulu. Maghrib 17:28 · Isyak 18:40","fam"]]],
 ["Kha, 24 Dis","Dalat sehari suntuk","Saigonbook's Dalat",[["","Mongo Land + Rainbow Slide"],["","Mei Linh Coffee Garden"],["","Flower Park"],["","Datanla Waterfall + Alpine Coaster"],["17:15","Alya tiba di Dalat","VJ362 dari Ho Chi Minh. ARBA jemput.","fam"]]],
 ["Jum, 25 Dis","Dalat ke Mui Ne ke Ho Chi Minh","Nicecy Hotel, HCM",[["","Daftar keluar, ke Mui Ne (5 jam)"],["","White Sand Dunes + Red Sand Dunes","Jeep Ride PERCUMA untuk kita (Free Gift 6 orang).","fam"],["","Ke Ho Chi Minh (3 jam), singgah kedai tudung"],["","Daftar masuk, Free & Easy: Malaysia Street dan Ben Thanh"]]],
 ["Sab, 26 Dis","Sungai Mekong","Nicecy Hotel, HCM",[["","Mekong River tour (bot)","Pulau Naga, Unicorn, Kura-kura dan Phoenix."],["","Honey Bee Farm + Coconut Candy Workshop"],["","Free & Easy"]]],
@@ -275,7 +295,7 @@ $("days").innerHTML=D.map((d,i)=>`<div class="card day" style="--c:${C[i]}"><div
 
 const T=[["RM","Bawa tunai","90% urusan di Vietnam guna tunai (nasihat ARBA). Cadangan belanja RM1,500 hingga RM3,000 seorang. Kad debit sebagai sandaran, aktifkan pengeluaran luar negara."],
 ["$","Had tunai kastam","Isytihar kalau lebih USD 5,000 seorang (mata wang asing) atau lebih 15 juta VND seorang. Tukar sebahagian ke VND, baki bawa USD."],
-["°C","Cuaca","Dalat sejuk: malam 10 hingga 15°C, siang 17 hingga 23°C. HCM dan Mui Ne panas, mungkin hujan sekali sekala."],
+["°C","Cuaca","Dalat sejuk dan kering: siang 23 hingga 26°C, malam 13 hingga 17°C (TG, 23 Dis). HCM dan Mui Ne panas, mungkin hujan sekali sekala."],
 ["✕","Dilarang","Vape dan e-cigarette dilarang masuk Vietnam. Boleh ditahan dan disaman."],
 ["▣","Visa & passport","Rakyat Malaysia bebas visa sehingga 30 hari. Passport sah sekurang-kurangnya 6 bulan."],
 ["QR","Imigresen klia2","App imigresen QR (MyBorderPass atau MyNIISe) kalau dah daftar, atau kaunter biasa. Kanak-kanak lebih mudah di kaunter."],
