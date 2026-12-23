@@ -216,11 +216,28 @@ nav button:focus-visible{outline:3px solid var(--brass1);outline-offset:1px}
 .pk input:checked+span{text-decoration:line-through;color:var(--mut)}
 .pk input:focus-visible{outline:3px solid var(--brass1);outline-offset:2px}
 </style>
-<section class="pg" id="p-pack">
-  <h2>Senarai bawa</h2>
-  <div class="sm mut" id="pkc"></div>
-  <div class="bar"><i id="pkb"></i></div>
-  <div class="pk" id="pk"></div>
+<style>
+.pday{margin-bottom:12px}
+.pday.today{outline:3px solid var(--brass1);outline-offset:2px}
+.pday .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.pday .hd b{font:800 18px/1.1 "Playfair Display",serif}
+.pg6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.pg6 div{border-radius:12px;padding:8px 4px;text-align:center;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.01));box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--lo);border:1px solid var(--line)}
+.pg6 span{display:block;font-size:11.5px;color:var(--mut);font-weight:700}
+.pg6 b{display:block;font:800 19px/1.2 "Be Vietnam Pro",sans-serif;color:var(--ink)}
+.pg6 div.nx{background:radial-gradient(circle at 30% 25%,#fff4cf,var(--brass1) 45%,var(--brass2));border-color:var(--brass2)}
+.pg6 div.nx b,.pg6 div.nx span{color:#3b2208}
+.pg6 div.sy b{color:var(--mut);font-weight:600}
+.nextp{display:flex;gap:12px;align-items:center}
+.nextp .n{width:86px;height:86px;flex:none;border-radius:50%;display:grid;place-items:center;text-align:center;font:800 22px/1 "Playfair Display",serif}
+.nextp .n small{display:block;font:700 11px/1.2 "Be Vietnam Pro",sans-serif}
+</style>
+<section class="pg" id="p-solat">
+  <h2>Waktu solat</h2>
+  <div class="card stitch nextp" id="nextp"></div>
+  <div id="plist"></div>
+  <div class="card sm"><b>Kiblat:</b> arah barat laut dari Vietnam, lebih kurang 290° dari utara. Guna kompas kiblat dalam telefon.<br><b>Jamak dan qasar:</b> ikut keperluan musafir dan nasihat ustaz atau tour guide.</div>
+  <p class="sm mut">Waktu 23 Dis di Dalat ikut makluman Tour Guide. Hari lain dikira secara astronomi dengan kaedah yang sama (Muslim World League: Subuh 18°, Isyak 17°, Asar Syafie). Beza 1 hingga 2 minit dengan jadual masjid tempatan adalah biasa. Subuh ikut kaedah JAKIM (20°) lebih awal lebih kurang 8 minit.</p>
 </section>
 
 <style>
@@ -262,8 +279,8 @@ nav button:focus-visible{outline:3px solid var(--brass1);outline-offset:1px}
 <script>
 {
 const $=i=>document.getElementById(i);
-const ico={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',flight:'<path d="M2 16l20-6-2-2-7 2-6-6-2 1 4 7-5 2-2-2-1 1z"/>',plan:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><circle cx="17" cy="9" r="2.5"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',pack:'<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3"/>',sos:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/>'};
-const TABS=[["home","Utama"],["flight","Flight"],["plan","Jadual"],["people","Staf"],["info","Info"],["pack","Bawa"],["sos","SOS"]];
+const ico={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',flight:'<path d="M2 16l20-6-2-2-7 2-6-6-2 1 4 7-5 2-2-2-1 1z"/>',plan:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><circle cx="17" cy="9" r="2.5"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',solat:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 3v4M15 5h4"/>',sos:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/>'};
+const TABS=[["home","Utama"],["flight","Flight"],["plan","Jadual"],["people","Staf"],["info","Info"],["solat","Solat"],["sos","SOS"]];
 const nav=$("nav");nav.style.gridTemplateColumns="repeat(7,minmax(0,1fr))";
 nav.innerHTML=TABS.map(t=>`<button data-p="${t[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ico[t[0]]}</svg>${t[1]}</button>`).join("");
 const show=p=>{document.querySelectorAll(".pg").forEach(s=>s.classList.toggle("on",s.id==="p-"+p));nav.querySelectorAll("button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.p===p)&&b.setAttribute("aria-current","page"));$("main").scrollTop=0;try{localStorage.setItem("fvtab",p)}catch(e){}};
@@ -308,16 +325,19 @@ $("inc").innerHTML=["Tiket pergi balik","Bagasi 20 kg + 7 kg","Hotel 3 bintang 4
 $("exc").innerHTML=["Belanja peribadi","Lebihan bagasi","Makanan tambahan","Aktiviti pilihan","Insurans (kita guna Zurich)","Makanan pesawat tambahan"].map(x=>`<li>${x}</li>`).join("");
 $("tline").innerHTML=[["9 Dis","Tour Voucher dan Tripdoc diterima"],["20 Dis","Add-on disahkan, Tour Leader dan Airport Conductor diperkenal"],["23 Dis 06:30","Berkumpul klia2 Aras 3, depan Din Tai Fung"],["23 Dis 11:10","Yassin tunggu di Lien Khuong, Dalat"],["24 Dis 17:15","Alya tiba di Dalat"],["27 Dis 19:10","Tiba klia2"]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
 
-const K=[["Dokumen & duit",["Passport","MyKad","Tour Voucher ARBA (dalam telefon)","Tunai VND dan USD","Kad debit (aktif luar negara)"]],
-["Pakaian",["Sweater atau jaket (Dalat sejuk)","Payung kecil atau poncho","Kasut selesa","Pakaian untuk Sand Dunes"]],
-["Ibadah & kebersihan",["Telekung dan pakaian solat","Sejadah kecil","Botol spray wudhu","Botol kecil untuk tandas","Toiletries sendiri"]],
-["Elektronik",["Universal adapter 2 pin","Extension plug","Powerbank (beg kabin)","Roaming atau eSIM"]],
-["Lain-lain",["Ubat peribadi","Bantal leher (darat 8 jam, 25 Dis)","Botol air","Travel iron (pilihan)"]]];
-let st={};try{st=JSON.parse(localStorage.getItem("fvpack")||"{}")}catch(e){}
-const pk=$("pk");
-pk.innerHTML=K.map((g,gi)=>`<div class="card"><h3>${g[0]}</h3>${g[1].map((it,ii)=>{const id="k"+gi+"_"+ii;return `<label><input type="checkbox" id="${id}" ${st[id]?"checked":""}><span>${it}</span></label>`}).join("")}</div>`).join("");
-const upd=()=>{const a=pk.querySelectorAll("input"),d=[...a].filter(x=>x.checked).length;$("pkb").style.width=(d/a.length*100)+"%";$("pkc").textContent=d+" daripada "+a.length+" siap. Tanda disimpan dalam telefon masing-masing."};
-pk.addEventListener("change",e=>{st[e.target.id]=e.target.checked;try{localStorage.setItem("fvpack",JSON.stringify(st))}catch(x){}upd()});upd();
+const PT=[["Rab, 23 Dis","Dalat","2026-12-23",["04:47","06:02","11:46","15:02","17:28","18:40"]],
+["Kha, 24 Dis","Dalat","2026-12-24",["04:48","06:02","11:46","15:03","17:29","18:40"]],
+["Jum, 25 Dis","Dalat (pagi) · Ho Chi Minh (petang)","2026-12-25",["04:48","06:03","11:47","15:11","17:38","18:50"]],
+["Sab, 26 Dis","Ho Chi Minh","2026-12-26",["04:54","06:08","11:54","15:12","17:39","18:50"]],
+["Ahd, 27 Dis","Ho Chi Minh","2026-12-27",["04:54","06:09","11:55","15:12","17:39","18:51"]]];
+const PN=["Subuh","Syuruk","Zohor","Asar","Maghrib","Isyak"];
+const vnNow=()=>{const d=new Date(Date.now()+(d0=>d0)(0));const u=d.getTime()+d.getTimezoneOffset()*6e4;return new Date(u+7*36e5)};
+const pad=n=>String(n).padStart(2,"0");
+const drawP=()=>{const n=vnNow(),key=n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate()),hm=pad(n.getHours())+":"+pad(n.getMinutes());
+ let nx=null;for(const d of PT){if(d[2]<key)continue;for(let i=0;i<6;i++){if(i===1)continue;if(d[2]>key||d[3][i]>hm){nx=[d,i];break}}if(nx)break}
+ $("plist").innerHTML=PT.map(d=>`<div class="card pday${d[2]===key?" today":""}"><div class="hd"><b>${d[0]}</b><span class="sm mut">${d[1]}</span></div><div class="pg6">${d[3].map((t,i)=>`<div class="${i===1?"sy":""}${nx&&nx[0]===d&&nx[1]===i?" nx":""}"><span>${PN[i]}</span><b>${t}</b></div>`).join("")}</div></div>`).join("");
+ $("nextp").innerHTML=nx?`<div class="n brass">${nx[0][3][nx[1]]}<small>${PN[nx[1]]}</small></div><div><h3>Solat seterusnya</h3><div class="sm">${PN[nx[1]]} · ${nx[0][0]} · ${nx[0][1]}</div><div class="sm mut">Waktu tempatan Vietnam (1 jam di belakang Malaysia).</div></div>`:`<div><h3>Trip selesai</h3><div class="sm mut">Semoga perjalanan diberkati.</div></div>`;};
+drawP();setInterval(drawP,60000);
 
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),s=new Date(2026,11,23),e=new Date(2026,11,27);
 const n=Math.round((s-today)/864e5);
