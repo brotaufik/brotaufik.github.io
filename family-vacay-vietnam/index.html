@@ -109,6 +109,8 @@ nav button:focus-visible{outline:3px solid var(--brass1);outline-offset:1px}
   </div>
   <div class="card stitch"><div class="cd"><div class="n brass" id="cdn">–<small id="cdl">hari lagi</small></div><div><h3>Iesya menyusul hari ini</h3><div style="font:800 30px/1 'Playfair Display',serif;color:var(--red)">19:20 malam</div><div class="sm">Tiba Lapangan Terbang Liên Khương (DLI)</div><div class="sm mut">Terbang sendiri. Ke hotel dengan teksi Mai Linh atau Grab.</div></div></div></div>
   <div class="card stitch" style="border-left:5px solid #a21caf"><h3>Perjalanan Iesya · Kha, 24 Dis</h3><div class="sm mut" style="margin-bottom:8px">Semua waktu Vietnam (1 jam di belakang Malaysia)</div><div class="mt">
+    <div><b class="brass">07:30</b><span>Sampai KLIA T1 Aras 5, kaunter VietJet Row F, F14 hingga F18 (08:30 waktu Malaysia). Semak skrin FIDS</span></div>
+    <div><b class="brass">09:30</b><span>Kaunter tutup (10:30 waktu Malaysia)</span></div>
     <div><b class="brass">10:30</b><span>VJ936 berlepas KLIA Terminal 1 (11:30 waktu Malaysia)</span></div>
     <div><b class="brass">12:25</b><span>Mendarat Ho Chi Minh T2. Imigresen, ambil beg</span></div>
     <div><b class="brass">±13:00</b><span>Jalan kaki ke T1 domestik, check-in VJ362</span></div>
@@ -298,7 +300,7 @@ const P=[["Taufik","Ayah","#6366f1","#4338ca"],["Hazratul","Ibu","#a855f7","#6b2
 $("peo").innerHTML=P.map(p=>`<div style="background:linear-gradient(135deg,${p[2]},${p[3]})">${p[0]}<small>${p[1]}</small></div>`).join("");
 
 const F=[["AirAsia","AK571","Rab, 23 Dis","KUL","klia2","09:55","DLI","Dalat","11:10","5 orang (tanpa Iesya)","Berkumpul 06:30 klia2","#b3121f"],
-["VietJet","VJ936","Kha, 24 Dis","KUL","KLIA T1","11:30","SGN","Ho Chi Minh","12:25","Iesya","Bukan klia2! Transit 6 jam di SGN","#a21caf"],
+["VietJet","VJ936","Kha, 24 Dis","KUL","KLIA T1","11:30","SGN","Ho Chi Minh","12:25","Iesya","Bukan klia2! Kaunter Row F (F14 hingga F18), tutup 10:30. Transit 6 jam di SGN","#a21caf"],
 ["VietJet","VJ362","Kha, 24 Dis","SGN","Ho Chi Minh","18:25","DLI","Dalat","19:20","Iesya","Terminal 1 (domestik). Teksi Mai Linh atau Grab ke hotel","#a21caf"],
 ["AirAsia","AK523","Ahd, 27 Dis","SGN","Ho Chi Minh","16:10","KUL","klia2","19:10","6 orang","ARBA hantar dari hotel","#b3121f"]];
 $("fl").innerHTML=F.map(f=>`<div class="card stitch"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" style="background:${f[11]}">${f[0]} ${f[1]}</span><b class="sm">${f[2]}</b></div><div class="bp"><div><b>${f[3]}</b><span>${f[4]} · ${f[5]}</span></div><i>✈</i><div><b>${f[6]}</b><span>${f[7]} · ${f[8]}</span></div></div><div class="perf"><span>${f[9]}</span><b>${f[10]}</b></div></div>`).join("");
